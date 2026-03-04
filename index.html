@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steady — Support</title>
+  <meta name="description" content="Support page for Steady, the fitness tracking app." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f172a;
+      --card:   #1c283c;
+      --pink:   #f472b6;
+      --teal:   #14b8a6;
+      --purple: #8b5cf6;
+      --white:  #ffffff;
+      --muted:  #94a3b8;
+      --border: #334155;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(160deg, #2d1040 0%, #0f172a 60%);
+      padding: 64px 24px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 96px;
+      height: 96px;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border-radius: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(244,114,182,0.35);
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header h1 span { color: var(--pink); }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 24px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover { background: var(--border); color: var(--white); }
+
+    /* ── Main ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    section { margin-bottom: 56px; }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    h2 .icon.pink   { background: rgba(244,114,182,0.15); }
+    h2 .icon.teal   { background: rgba(20,184,166,0.15); }
+    h2 .icon.purple { background: rgba(139,92,246,0.15); }
+    h2 .icon.orange { background: rgba(249,115,22,0.15); }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--pink);
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after { transform: rotate(45deg); }
+
+    details p {
+      padding: 0 20px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ── Feature grid ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .feature-card .emoji { font-size: 28px; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p  { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(244,114,182,0.12), rgba(139,92,246,0.12));
+      border: 1px solid rgba(244,114,182,0.25);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .contact-card p { color: var(--muted); margin-bottom: 20px; }
+
+    .btn {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--white);
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-left: 12px;
+    }
+
+    /* ── Privacy section ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 16px;
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(51,65,85,0.5);
+      color: var(--muted);
+    }
+
+    .data-table td:first-child { color: var(--white); font-weight: 500; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge.local  { background: rgba(20,184,166,0.15); color: var(--teal); }
+    .badge.health { background: rgba(244,114,182,0.15); color: var(--pink); }
+    .badge.none   { background: rgba(148,163,184,0.1); color: var(--muted); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a { color: var(--pink); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">💪</div>
+    <h1><span>Steady</span></h1>
+    <p>Your personal fitness companion — workouts, weight, water, and wellness in one place.</p>
+  </header>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#faq">FAQ</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2><span class="icon pink">❓</span> Frequently Asked Questions</h2>
+      <div class="faq-list">
+
+        <details>
+          <summary>How do I log a workout?</summary>
+          <p>Tap the <strong>Workouts</strong> tab, then press the pink <strong>+</strong> button in the bottom-right corner. Choose your exercises, enter sets, reps, and weight in lbs, then tap <strong>Save Workout</strong>. You can also load a saved template to pre-fill your exercise list.</p>
+        </details>
+
+        <details>
+          <summary>How do I save a workout as a template?</summary>
+          <p>After logging a workout, tap <strong>Save as Template</strong> at the bottom of the log screen and give it a name (e.g., "Push Day"). Next time, tap the template icon at the top of the Log Workout screen to load it instantly.</p>
+        </details>
+
+        <details>
+          <summary>How do I track my weight and body measurements?</summary>
+          <p>Go to the <strong>Weight</strong> tab and tap <strong>+ Add Entry</strong>. Enter your body weight in lbs, choose the time of day (Morning / Afternoon / Evening), and optionally add waist, hips, and arms measurements in inches. Your trend chart updates automatically.</p>
+        </details>
+
+        <details>
+          <summary>How does the water tracker work?</summary>
+          <p>Open the <strong>Water</strong> tab and use the quick-add buttons (+8 oz, +12 oz, +16 oz, +20 oz) or enter a custom amount. Your daily goal is 96 oz by default and can be changed in <strong>Settings → Daily Goals</strong>.</p>
+        </details>
+
+        <details>
+          <summary>What is the Mental Check-In?</summary>
+          <p>After saving a workout, Steady will prompt you with a quick wellness check-in. Rate your mood (1–5) and energy (1–5), toggle whether you felt anxious beforehand, and add any notes. All check-ins are saved and viewable in the <strong>More → Mood Log</strong> screen.</p>
+        </details>
+
+        <details>
+          <summary>How do I log a cardio session or fitness class?</summary>
+          <p>Tap the <strong>Cardio</strong> tab. Switch between <strong>Cardio</strong> (running, cycling, HIIT, etc.) and <strong>Classes</strong> (yoga, pilates, spin, etc.) using the tab at the top. Fill in the type, duration, calories, and body areas involved, then tap <strong>Save</strong>.</p>
+        </details>
+
+        <details>
+          <summary>How does Apple Health integration work?</summary>
+          <p>Go to <strong>Settings → Apple Health</strong> and toggle it on. Steady will request permission to read steps and write workouts and water intake to Apple Health. This is optional — the app works fully without it.</p>
+        </details>
+
+        <details>
+          <summary>How do I change my daily goals?</summary>
+          <p>Tap <strong>More → Settings</strong> and scroll to <strong>Daily Goals</strong>. You can set your calorie burn target (kcal), active minutes goal, step goal, and water goal (oz). All goals use imperial units.</p>
+        </details>
+
+        <details>
+          <summary>Can I delete data I've entered?</summary>
+          <p>Yes. In any log screen (workouts, weigh-in, water, cardio), swipe left on an entry to reveal the delete button. To reset all app data, go to <strong>Settings → Reset All Data</strong> — note this is permanent.</p>
+        </details>
+
+        <details>
+          <summary>My data disappeared after reinstalling. Can I recover it?</summary>
+          <p>Steady currently stores all data locally on your device using AsyncStorage. Data is not backed up to iCloud or a server, so reinstalling the app will erase it. We recommend noting your key stats before reinstalling.</p>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <h2><span class="icon teal">✨</span> What's in Steady</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="emoji">🏋️</div>
+          <h3>Workout Log</h3>
+          <p>Track sets, reps &amp; weight. View by day, week, or month.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">📋</div>
+          <h3>Templates</h3>
+          <p>Save any workout as a reusable template and load it in one tap.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">📈</div>
+          <h3>Progress Charts</h3>
+          <p>Bar &amp; line charts for volume, frequency, and personal records.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">💧</div>
+          <h3>Water Tracker</h3>
+          <p>Animated glass, quick-add buttons, and 7-day average.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">⚖️</div>
+          <h3>Weigh-In</h3>
+          <p>Log weight with waist, hips &amp; arms. Trend chart over 8 weeks.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">🧘</div>
+          <h3>Cardio &amp; Classes</h3>
+          <p>Log runs, cycles, yoga, pilates and more with body area tags.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">🧠</div>
+          <h3>Mental Check-In</h3>
+          <p>Post-workout mood, energy &amp; anxiety log with notes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">🏃</div>
+          <h3>Exercise Library</h3>
+          <p>30+ exercises with step-by-step demo instructions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="emoji">❤️</div>
+          <h3>Apple Health</h3>
+          <p>Optional sync for steps, workouts &amp; water intake.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <h2><span class="icon purple">🔒</span> Privacy &amp; Data</h2>
+      <p style="color:var(--muted); margin-bottom: 20px; font-size: 0.9rem;">
+        Steady is designed with privacy first. All your fitness data stays on your device by default.
+        No account is required. No data is sold or shared with third parties.
+      </p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Where It's Stored</th>
+            <th>Shared?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Workout logs</td>
+            <td><span class="badge local">On-device only</span></td>
+            <td>Never</td>
+          </tr>
+          <tr>
+            <td>Weight &amp; measurements</td>
+            <td><span class="badge local">On-device only</span></td>
+            <td>Never</td>
+          </tr>
+          <tr>
+            <td>Water intake</td>
+            <td><span class="badge local">On-device only</span></td>
+            <td>Never</td>
+          </tr>
+          <tr>
+            <td>Mood &amp; mental check-ins</td>
+            <td><span class="badge local">On-device only</span></td>
+            <td>Never</td>
+          </tr>
+          <tr>
+            <td>Apple Health data</td>
+            <td><span class="badge health">Apple Health (optional)</span></td>
+            <td>Never</td>
+          </tr>
+          <tr>
+            <td>Crash reports</td>
+            <td><span class="badge none">Not collected</span></td>
+            <td>Never</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2><span class="icon orange">✉️</span> Get Help</h2>
+      <div class="contact-card">
+        <p>
+          Have a question, found a bug, or want to suggest a feature?<br />
+          We'd love to hear from you — response time is typically within 48 hours.
+        </p>
+        <a href="mailto:support@steadyapp.io" class="btn">Email Support</a>
+        <a href="#faq" class="btn secondary">Browse FAQ</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Steady. All rights reserved. &nbsp;·&nbsp; <a href="#privacy">Privacy Policy</a></p>
+  </footer>
+
+</body>
+</html>
